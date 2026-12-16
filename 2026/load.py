@@ -40,5 +40,15 @@ with open('03/input.txt') as file:
     conn.commit()
 
 
+cur.execute('DROP TABLE IF EXISTS day04')
+cur.execute('CREATE TABLE day04 (barcode VARCHAR)')
+
+with open('04/input.txt') as file:
+    barcodes = [ (line.strip(),) for line in file.readlines() ]
+    cur.executemany('INSERT INTO day04 (barcode) VALUES (%s)', barcodes)
+    conn.commit()
+
+
+
 cur.close()
 conn.close()
