@@ -49,6 +49,16 @@ with open('04/input.txt') as file:
     conn.commit()
 
 
+cur.execute('DROP TABLE IF EXISTS day05')
+cur.execute('CREATE TABLE day05 (button VARCHAR)')
+
+with open('05/input.txt') as file:
+    buttons = [ (button.removeprefix('[').removesuffix(']'),) for button in file.read().strip().split() ]
+    cur.executemany('INSERT INTO day05 (button) VALUES (%s)', buttons)
+    conn.commit()
+
+
+
 
 cur.close()
 conn.close()
